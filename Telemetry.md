@@ -336,4 +336,4 @@ until a post succeeds again.
 
 ---
 
-From [`docs/telemetry.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.0/docs/telemetry.md) at v0.2.0.
+From [`docs/telemetry.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/telemetry.md) at v0.2.1.

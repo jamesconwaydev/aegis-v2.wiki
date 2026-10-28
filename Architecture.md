@@ -284,8 +284,17 @@ them, never pid 1, kthreadd, aegisd, or an ancestor of the tree.
   they can't crowd out an escalation. A release or kill request stops
   them for that incident.
 - **Release:** remove the holds while the tree is still frozen, thaw
-  it, then delete its nftables rule. A throttle's limits are lifted
-  instead.
+  it, then delete its nftables rule, found by the scope's cgroup in
+  `nft -a list chain inet aegis out` rather than by the recorded
+  handle. Kill looks the rule up before SIGKILL, while the cgroup still
+  exists. A throttle's limits are lifted instead.
+- **Re-assert:** every 10 seconds the event loop queues a job that
+  checks each tree still quarantined in this boot, and still frozen,
+  has its rule. Any missing after a ruleset flush is added again, with
+  the table and chain if they went too. With nothing quarantined it
+  never runs `nft`. In audit mode it only restores a rule enforce mode
+  added; a rule whose first attempt failed is added late only in
+  enforce mode.
 - **Earlier boot:** release or kill of an incident whose `boot_id`
   isn't this boot's runs nothing and records `expired`.
 
@@ -316,11 +325,17 @@ allowlists apply at once. Telemetry, `[throttle]` and the incident
 directory take effect at the next restart. The verdict cache is
 emptied, so every allowlisted path is verified again.
 
-On `SIGTERM`, aegisd scores every held signal, detaches the probes,
-lets the incident writer finish its queue, removes the socket, and
-exits 0. Detaching the hold programs lifts every hold; a frozen scope
-and its nftables rule stay. If the probe event stream ends for any
-other reason, aegisd exits non-zero, and systemd restarts it.
+On `SIGTERM`, aegisd scores every held signal, gives the enforcer up
+to 5 seconds to finish the job it's on and anything still queued,
+detaches the probes, lets the incident writer finish its queue, removes
+the socket, and exits 0. Detaching the hold programs lifts every hold;
+a frozen scope and its nftables rule stay. If the probe event stream
+ends for any other reason, aegisd exits non-zero, and systemd restarts
+it.
+
+Those last-moment scores are recorded but never enforced. An
+escalation they cause is written down, and nothing is done to the tree
+for it.
 
 ## Where to go next
 
@@ -329,4 +344,4 @@ other reason, aegisd exits non-zero, and systemd restarts it.
 
 ---
 
-From [`docs/architecture.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.0/docs/architecture.md) at v0.2.0.
+From [`docs/architecture.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/architecture.md) at v0.2.1.

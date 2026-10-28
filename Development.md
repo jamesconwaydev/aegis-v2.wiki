@@ -165,8 +165,8 @@ cargo xtask rpm --arch x86_64
 ```
 
 That's a release build, then rpmbuild, both in the container. You get
-two RPMs in `dist/rpm/`: `aegis-v2-0.2.0-1.el10.x86_64.rpm` and the
-noarch `aegis-v2-selinux-0.2.0-1.el10.noarch.rpm`. The spec is
+two RPMs in `dist/rpm/`: `aegis-v2-0.2.1-1.el10.x86_64.rpm` and the
+noarch `aegis-v2-selinux-0.2.1-1.el10.noarch.rpm`. The spec is
 `packaging/aegis-v2.spec`, the unit is `packaging/aegisd.service`, and
 the policy module lives in `selinux/`.
 
@@ -260,12 +260,16 @@ simulations (`tmp-dropper`, `memfd-exec`, `ptrace-daemon`, `port-scan`,
 which must still quarantine; `pinned-memfd` does the same without the
 preload, which must not.
 
-Eight run in enforce mode. `quarantine-memfd-enforce` and
+Nine run in enforce mode. `quarantine-memfd-enforce` and
 `quarantine-chain-enforce` check that the whole tree lands frozen in its
 quarantine scope, and the first that an nftables rule drops its traffic;
 `throttle-ptrace-enforce` that a tracer lands in its throttle scope with
 its CPU limit. `release-enforce` and `kill-enforce` check that release
-thaws a tree and kill ends it. `dnf-install-enforce`,
+thaws a tree, and that kill ends it and removes its rule.
+`nft-reload-enforce` reloads nftables under a quarantined tree, gives
+its old rule handle to a stranger, and checks that the tree's rule is
+back within one 10-second check and that release takes out that rule
+and leaves the stranger's. `dnf-install-enforce`,
 `podman-run-enforce` and `ssh-login-enforce` must still trip nothing.
 
 Adding a scenario means adding a `[[scenario]]` with a `name`, a shell
@@ -335,4 +339,4 @@ sudo chown -R "$(id -u):$(id -g)" dist
 
 ---
 
-From [`docs/development.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.0/docs/development.md) at v0.2.0.
+From [`docs/development.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/development.md) at v0.2.1.

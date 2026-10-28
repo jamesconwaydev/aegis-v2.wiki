@@ -1,6 +1,6 @@
 # Aegis v2 documentation
 
-These pages describe v0.2 (currently v0.2.0). Where a page mentions
+These pages describe v0.2 (currently v0.2.1). Where a page mentions
 something later releases will add, it says so and links to the
 [roadmap](Roadmap).
 
@@ -42,4 +42,4 @@ something later releases will add, it says so and links to the
 
 ---
 
-From [`docs/README.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.0/docs/README.md) at v0.2.0.
+From [`docs/README.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/README.md) at v0.2.1.
