@@ -336,4 +336,4 @@ The unit runs `aegisd` with no flags. These exist for testing and
 
 ---
 
-From [`docs/configuration.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/configuration.md) at v0.2.1.
+From [`docs/configuration.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/configuration.md) at v0.2.2.

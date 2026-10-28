@@ -369,8 +369,8 @@ Use logrotate with `copytruncate`. See
 
 A way to evade detection, forge a verified binary, or tamper with
 incidents is a security issue. Report it privately, as
-[SECURITY.md](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/SECURITY.md) describes, not as a public issue.
+[SECURITY.md](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/SECURITY.md) describes, not as a public issue.
 
 ---
 
-From [`docs/threat-model.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/threat-model.md) at v0.2.1.
+From [`docs/threat-model.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/threat-model.md) at v0.2.2.

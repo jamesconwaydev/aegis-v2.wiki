@@ -109,4 +109,4 @@ only requires `aegis-v2-selinux` when the targeted policy is installed.
 
 ---
 
-From [`docs/selinux.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/selinux.md) at v0.2.1.
+From [`docs/selinux.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/selinux.md) at v0.2.2.

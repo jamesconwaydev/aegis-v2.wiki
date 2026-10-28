@@ -344,4 +344,4 @@ for it.
 
 ---
 
-From [`docs/architecture.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/architecture.md) at v0.2.1.
+From [`docs/architecture.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/architecture.md) at v0.2.2.

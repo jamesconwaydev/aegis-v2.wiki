@@ -276,4 +276,4 @@ the relevant journal lines.
 
 ---
 
-From [`docs/troubleshooting.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/troubleshooting.md) at v0.2.1.
+From [`docs/troubleshooting.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/troubleshooting.md) at v0.2.2.

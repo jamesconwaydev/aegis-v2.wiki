@@ -165,8 +165,8 @@ cargo xtask rpm --arch x86_64
 ```
 
 That's a release build, then rpmbuild, both in the container. You get
-two RPMs in `dist/rpm/`: `aegis-v2-0.2.1-1.el10.x86_64.rpm` and the
-noarch `aegis-v2-selinux-0.2.1-1.el10.noarch.rpm`. The spec is
+two RPMs in `dist/rpm/`: `aegis-v2-0.2.2-1.el10.x86_64.rpm` and the
+noarch `aegis-v2-selinux-0.2.2-1.el10.noarch.rpm`. The spec is
 `packaging/aegis-v2.spec`, the unit is `packaging/aegisd.service`, and
 the policy module lives in `selinux/`.
 
@@ -339,4 +339,4 @@ sudo chown -R "$(id -u):$(id -g)" dist
 
 ---
 
-From [`docs/development.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/development.md) at v0.2.1.
+From [`docs/development.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/development.md) at v0.2.2.

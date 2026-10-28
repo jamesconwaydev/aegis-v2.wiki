@@ -317,4 +317,4 @@ its telemetry has already gone out.
 
 ---
 
-From [`docs/incidents.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/incidents.md) at v0.2.1.
+From [`docs/incidents.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/incidents.md) at v0.2.2.

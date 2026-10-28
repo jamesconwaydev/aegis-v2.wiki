@@ -23,7 +23,7 @@ v0.2.0 is the current release, and the first that acts. Audit mode is
 still the default. Enforce mode is something you set in the config
 after you've baselined the host, and aegisd refuses it unless the BPF
 LSM is enabled and `nft` is installed. The
-[changelog](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/CHANGELOG.md) has the full list; in short:
+[changelog](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/CHANGELOG.md) has the full list; in short:
 
 - **The same scores decide.** The thresholds you tuned in audit mode
   are the ones that act: `would_throttle` becomes `throttled`, and
@@ -83,4 +83,4 @@ stop, and what you'd expect Aegis to do.
 
 ---
 
-From [`docs/roadmap.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.1/docs/roadmap.md) at v0.2.1.
+From [`docs/roadmap.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/roadmap.md) at v0.2.2.
