@@ -275,4 +275,4 @@ package, or a pinned file whose hash changed.
 
 ---
 
-From [`docs/scoring.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/scoring.md) at v0.2.2.
+From [`docs/scoring.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.3/docs/scoring.md) at v0.2.3.

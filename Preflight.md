@@ -142,4 +142,4 @@ The exit code there is 2.
 
 ---
 
-From [`docs/preflight.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/preflight.md) at v0.2.2.
+From [`docs/preflight.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.3/docs/preflight.md) at v0.2.3.

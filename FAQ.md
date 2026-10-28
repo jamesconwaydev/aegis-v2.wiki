@@ -109,4 +109,4 @@ helpers. The eBPF crate is `GPL-2.0-only`; everything in userspace is
 
 ---
 
-From [`docs/faq.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.2/docs/faq.md) at v0.2.2.
+From [`docs/faq.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.3/docs/faq.md) at v0.2.3.
