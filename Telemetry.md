@@ -5,7 +5,9 @@ up to four sinks. That's the first decision at the throttle tier or
 above, and after it, only the ones that add something: the incident's
 tier rose, a process showed a signal kind for the first time, or 60
 seconds have passed since the incident last recorded. Repeats and
-decisions below the throttle tier produce none.
+decisions below the throttle tier produce none. Enforce mode adds one
+when a throttle or quarantine takes effect and one per failed step, and
+honeypot mode one for each [session it files](#honeypot-sessions).
 
 | Sink       | On by default | Configured in           |
 | ---------- | ------------- | ----------------------- |
@@ -46,6 +48,30 @@ Every sink carries these facts:
 
 For an exec, `path` is the binary that did the exec and `target` is the
 file it ran. Other signals have no target.
+
+### Honeypot sessions
+
+From v0.3.0, in [honeypot mode](Honeypot-mode), each session aegisd files
+into an incident sends one more record. It carries the incident's
+current verdict and tier, the incident root's process, and one reason
+that sums the session up:
+
+<!-- markdownlint-disable MD013 -->
+```text
+honeypot_session 1796245729211-d4682635: http to 198.18.0.1:80 (c2.example), 81 bytes in, 252 bytes out, 0 payloads
+```
+<!-- markdownlint-enable MD013 -->
+
+The name in brackets is the one the tree looked up, and `, truncated`
+is added when a cap cut the session short. Like the
+[timeline line](Incidents#honeypot-events), it never carries
+credentials, commands, headers or payload bytes. Webhooks don't send
+these; see [when it sends](#when-it-sends).
+
+An observation that ends because the honeypot went down is an
+enforcement failure, so it goes out as one, to webhooks too:
+`enforcement failed: the honeypot is not listening: ...`, and the
+same for any other step that stopped a tree being observed.
 
 ## journald
 
@@ -232,6 +258,10 @@ are the value at that moment.
 - `aegis.incidents.open` (gauge): incidents currently open.
 - `aegis.incidents` (gauge): open incidents, with a `verdict` attribute
   such as `would_throttle`.
+- `aegis.honeypot.sessions` (sum): honeypot sessions, with a `result`
+  attribute: `filed` into their incident, `unmatched` (no incident had
+  the address) or `rejected` (the spool entry failed a check). Both of
+  the last two are deleted. It only appears once there's been one.
 
 ## Webhooks
 
@@ -273,11 +303,16 @@ tells you what enforce mode would have done. In enforce mode the
 prediction goes out first and the action follows once it worked, so a
 quarantine typically sends `would_quarantine`, then `quarantined` with
 a reason such as `enforcement done: members held, moved, frozen, egress
-dropped`. A throttle's reads `enforcement done: moved into a CPU and
-memory limited scope`.
+dropped`. In honeypot mode that reads `enforcement done: members held,
+moved, egress dropped, network open to the honeypot only`. A
+throttle's reads `enforcement done: moved into a CPU and memory limited
+scope`.
 
 It also sends every enforcement failure, whatever its rank, with a
-reason starting `enforcement failed:` or `enforcement skipped:`. That
+reason starting `enforcement failed:` or `enforcement skipped:`. In
+honeypot mode that includes a tree that couldn't be observed and was
+frozen instead. A filed honeypot session doesn't send anything: it
+isn't a change of rank, and an observed tree can make thousands. That
 includes a throttle or quarantine dropped because the enforcer's queue
 was full: `enforcement failed: queue full, nothing was done`.
 
@@ -336,4 +371,4 @@ until a post succeeds again.
 
 ---
 
-From [`docs/telemetry.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.3/docs/telemetry.md) at v0.2.3.
+From [`docs/telemetry.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.3.0/docs/telemetry.md) at v0.3.0.

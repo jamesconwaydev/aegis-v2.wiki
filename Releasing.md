@@ -117,4 +117,4 @@ move at all. Fix forward with a patch release instead.
 
 ---
 
-From [`docs/releasing.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.2.3/docs/releasing.md) at v0.2.3.
+From [`docs/releasing.md`](https://github.com/jamesconwaydev/aegis-v2/blob/v0.3.0/docs/releasing.md) at v0.3.0.

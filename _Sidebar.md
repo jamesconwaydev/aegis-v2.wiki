@@ -5,6 +5,7 @@
 - [Configuration](Configuration)
 - [Scoring](Scoring)
 - [Incidents](Incidents)
+- [Honeypot mode](Honeypot-mode)
 - [Telemetry](Telemetry)
 - [aegisctl](aegisctl)
 - [SELinux](SELinux)
